@@ -1,0 +1,239 @@
+'use client';
+
+import { useState } from 'react';
+import { ArrowLeft, ArrowRight, ClipboardPaste, Link2, Mail } from 'lucide-react';
+import { verifyAccountSchema } from '@/lib/schemas';
+import { TactileButton } from '@/components/ui/TactileButton';
+
+interface StepVerifyAccountProps {
+  email: string;
+  rawLink: string;
+  isLoading: boolean;
+  onEmailChange: (email: string) => void;
+  onRawLinkChange: (rawLink: string) => void;
+  onBack: () => void;
+  onSubmit: (validInput: { email: string; rawLink: string }) => Promise<void>;
+}
+
+function cleanPastedUrl(value: string): string {
+  return value.trim().replace(/^["']+|["']+$/g, '');
+}
+
+export function StepVerifyAccount({
+  email,
+  rawLink,
+  isLoading,
+  onEmailChange,
+  onRawLinkChange,
+  onBack,
+  onSubmit,
+}: StepVerifyAccountProps) {
+  const [touched, setTouched] = useState(false);
+  const [errors, setErrors] = useState<{ email?: string; rawLink?: string }>({});
+  const [pasteHint, setPasteHint] = useState<string | null>(null);
+
+  function validateFields(nextEmail: string, nextLink: string) {
+    const res = verifyAccountSchema.safeParse({
+      email: nextEmail,
+      rawLink: cleanPastedUrl(nextLink),
+    });
+    if (res.success) return {};
+    const nextErrors: { email?: string; rawLink?: string } = {};
+    for (const issue of res.error.issues) {
+      if (issue.path[0] === 'email' && !nextErrors.email) {
+        nextErrors.email = issue.message;
+      }
+      if (issue.path[0] === 'rawLink' && !nextErrors.rawLink) {
+        nextErrors.rawLink = issue.message;
+      }
+    }
+    return nextErrors;
+  }
+
+  function handleEmailChange(val: string) {
+    onEmailChange(val);
+    if (touched || errors.email) {
+      setErrors(validateFields(val, rawLink));
+    }
+  }
+
+  function handleLinkChange(val: string) {
+    const cleaned = cleanPastedUrl(val);
+    onRawLinkChange(cleaned);
+    setPasteHint(null);
+    if (touched || errors.rawLink) {
+      setErrors(validateFields(email, cleaned));
+    }
+  }
+
+  async function handlePasteClick() {
+    try {
+      if (!navigator.clipboard?.readText) {
+        setPasteHint('Press Ctrl/Cmd+V to paste');
+        return;
+      }
+      const clipText = await navigator.clipboard.readText();
+      const cleaned = cleanPastedUrl(clipText);
+      if (cleaned) {
+        onRawLinkChange(cleaned);
+        setPasteHint(null);
+        if (touched || errors.rawLink) {
+          setErrors(validateFields(email, cleaned));
+        }
+      } else {
+        setPasteHint('Clipboard is empty — press Ctrl/Cmd+V to paste');
+      }
+    } catch {
+      setPasteHint('Press Ctrl/Cmd+V to paste');
+    }
+  }
+
+  async function handleFormSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setTouched(true);
+    const cleanedLink = cleanPastedUrl(rawLink);
+    if (cleanedLink !== rawLink) {
+      onRawLinkChange(cleanedLink);
+    }
+
+    const parsed = verifyAccountSchema.safeParse({
+      email,
+      rawLink: cleanedLink,
+    });
+
+    if (!parsed.success) {
+      setErrors(validateFields(email, cleanedLink));
+      return;
+    }
+
+    setErrors({});
+    await onSubmit(parsed.data);
+  }
+
+  return (
+    <form onSubmit={handleFormSubmit} noValidate className="space-y-5">
+      <div>
+        <h2 className="type-step text-[#1C1C1E] dark:text-[#F5F5F7]">
+          Step 2 — Verify Magic Link
+        </h2>
+        <p className="mt-1 text-[0.9375rem] text-[#6E6E73] dark:text-[#98989D]">
+          Paste the full authentication URL from your email to extract your{' '}
+          <code className="type-mono rounded bg-black/[0.06] dark:bg-white/[0.1] px-1.5 py-0.5">
+            idToken
+          </code>
+          .
+        </p>
+      </div>
+
+      <div className="space-y-4">
+        <div className="space-y-1.5">
+          <label
+            htmlFor="step2-email"
+            className="type-caption block text-[#1C1C1E] dark:text-[#F5F5F7]"
+          >
+            Account Email
+          </label>
+          <div className="relative">
+            <Mail
+              className="pointer-events-none absolute left-3.5 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-[#6E6E73] dark:text-[#98989D]"
+              aria-hidden="true"
+            />
+            <input
+              id="step2-email"
+              type="email"
+              autoComplete="email"
+              value={email}
+              onChange={(e) => handleEmailChange(e.target.value)}
+              onBlur={() => {
+                setTouched(true);
+                setErrors(validateFields(email, rawLink));
+              }}
+              aria-invalid={Boolean(errors.email)}
+              className={`solid-input w-full rounded-2xl pl-10 pr-4 py-2.5 text-[0.9375rem] ${
+                errors.email ? '!border-[#FF3B30] dark:!border-[#FF453A]' : ''
+              }`}
+            />
+          </div>
+          {errors.email && (
+            <p className="text-[0.8125rem] font-medium text-[#FF3B30] dark:text-[#FF453A]">
+              {errors.email}
+            </p>
+          )}
+        </div>
+
+        <div className="space-y-1.5">
+          <label
+            htmlFor="step2-raw-link"
+            className="type-caption block text-[#1C1C1E] dark:text-[#F5F5F7]"
+          >
+            Magic Link URL
+          </label>
+          <div className="relative flex items-center">
+            <Link2
+              className="pointer-events-none absolute left-3.5 h-[18px] w-[18px] text-[#6E6E73] dark:text-[#98989D]"
+              aria-hidden="true"
+            />
+            <input
+              id="step2-raw-link"
+              type="url"
+              placeholder="Paste the link from your email (Firebase or alightcreative.com)"
+              value={rawLink}
+              onChange={(e) => handleLinkChange(e.target.value)}
+              onBlur={() => {
+                setTouched(true);
+                setErrors(validateFields(email, rawLink));
+              }}
+              aria-invalid={Boolean(errors.rawLink)}
+              aria-describedby={errors.rawLink ? 'step2-link-error' : undefined}
+              className={`solid-input w-full rounded-2xl pl-10 pr-28 py-2.5 text-[0.9375rem] placeholder:text-[#6E6E73]/65 dark:placeholder:text-[#98989D]/60 ${
+                errors.rawLink ? '!border-[#FF3B30] dark:!border-[#FF453A]' : ''
+              }`}
+            />
+            <button
+              type="button"
+              onClick={handlePasteClick}
+              className="tactile-press absolute right-1.5 inline-flex min-h-[34px] items-center gap-1.5 rounded-xl bg-black/[0.06] hover:bg-black/[0.1] dark:bg-white/[0.12] dark:hover:bg-white/[0.18] px-2.5 py-1 text-[0.75rem] font-semibold text-[#1C1C1E] dark:text-[#F5F5F7] cursor-pointer"
+            >
+              <ClipboardPaste className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Paste Link</span>
+            </button>
+          </div>
+          {pasteHint && (
+            <p className="text-[0.8125rem] text-[#6E6E73] dark:text-[#98989D]">
+              {pasteHint}
+            </p>
+          )}
+          {errors.rawLink && (
+            <p
+              id="step2-link-error"
+              className="text-[0.8125rem] font-medium text-[#FF3B30] dark:text-[#FF453A]"
+            >
+              {errors.rawLink}
+            </p>
+          )}
+        </div>
+      </div>
+
+      <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-2.5 pt-1">
+        <TactileButton
+          type="button"
+          variant="secondary"
+          onClick={onBack}
+          disabled={isLoading}
+        >
+          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+          <span>Back</span>
+        </TactileButton>
+
+        <TactileButton
+          type="submit"
+          loading={isLoading}
+          loadingLabel="Verifying Account..."
+        >
+          <span>Verify Account</span>
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </TactileButton>
+      </div>
+    </form>
+  );
+}
