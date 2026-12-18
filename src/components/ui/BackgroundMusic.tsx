@@ -17,8 +17,22 @@ export function BackgroundMusic() {
 
     try {
       const saved = Number(localStorage.getItem('ampf-music-position') || '0');
-      if (saved > 0 && Number.isFinite(saved)) audio.currentTime = saved;
+      if (saved > 0 && Number.isFinite(saved)) {
+        audio.addEventListener('loadedmetadata', () => {
+          if (audioRef.current && saved < (audio.duration || Infinity)) {
+            audioRef.current.currentTime = saved;
+          }
+        }, { once: true });
+      }
     } catch {}
+
+    const savePos = () => {
+      if (!audio.paused) {
+        try {
+          localStorage.setItem('ampf-music-position', String(audio.currentTime));
+        } catch {}
+      }
+    };
 
     const tryPlay = () =>
       audio
@@ -35,14 +49,11 @@ export function BackgroundMusic() {
     events.forEach((e) => window.addEventListener(e, tryPlay, { passive: true }));
     void tryPlay();
 
-    // Save progress periodically so it resumes after reopening the page
-    const save = setInterval(() => {
-      if (!audio.paused) {
-        try {
-          localStorage.setItem('ampf-music-position', String(audio.currentTime));
-        } catch {}
-      }
-    }, 1000);
+    // Save progress periodically and on exit so it resumes after refresh/reopen
+    const save = setInterval(savePos, 500);
+    const onHide = () => savePos();
+    window.addEventListener('pagehide', onHide);
+    window.addEventListener('beforeunload', onHide);
 
     // Pause when leaving the page (tab hidden), resume when back
     const onVisible = () => {
@@ -55,8 +66,11 @@ export function BackgroundMusic() {
     document.addEventListener('visibilitychange', onVisible);
 
     return () => {
+      savePos();
       cleanup();
       clearInterval(save);
+      window.removeEventListener('pagehide', onHide);
+      window.removeEventListener('beforeunload', onHide);
       document.removeEventListener('visibilitychange', onVisible);
       audio.pause();
     };
