@@ -472,7 +472,7 @@ export function ActivationWizard() {
 
       <div aria-hidden="true" className="pointer-events-none bg-black">
         <img
-          src="/footer-wave2.png"
+          src="/footer-wave3.png"
           alt=""
           className="block w-full select-none sm:mx-auto sm:max-w-[720px]"
           loading="lazy"
