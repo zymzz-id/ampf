@@ -26,7 +26,9 @@ export function FloatingHeader({
           <div className="min-w-0">
             <div className="flex items-center gap-1.5 sm:gap-2">
               <span className="text-[0.9375rem] font-bold tracking-[-0.015em] text-[#F5F5F7] sm:text-[1rem]">
-                AMPF
+                AMPF <span className="text-white/35">— </span>
+                <span className="animate-[rainbow-shift_3s_linear_infinite] bg-[linear-gradient(90deg,#ff4d4d,#ff9d00,#ffe600,#33ff57,#33c6ff,#b433ff,#ff4dd2,#ff4d4d)] bg-[length:200%_100%] bg-clip-text font-bold text-transparent">ZYMZZ</span>
+                <span className="font-bold text-[#FFD60A]">PEDIA</span>
               </span>
             </div>
             <p className="truncate text-[0.6875rem] leading-tight text-[#c9b96a] sm:text-[0.75rem]">
