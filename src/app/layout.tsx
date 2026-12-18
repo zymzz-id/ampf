@@ -4,6 +4,7 @@ import { MotionProvider } from '@/components/layout/MotionProvider';
 import './globals.css';
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://ampf.zymzz.my.id'),
   title: 'AMPF — Alight Motion Premium Free - 1 year..!!',
   description:
     'Alight Motion Premium Free - 1 year..!! Aktivasi akun Alight Motion Premium 1 tahun dengan alur terpandu — cepat, aman, dan mudah.',
