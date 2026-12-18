@@ -376,14 +376,14 @@ export function ActivationWizard() {
   }
 
   return (
-    <div className="relative min-h-dvh pb-16">
+    <div className="relative flex min-h-dvh flex-col">
       <FloatingHeader
         logCount={state.logs.length}
         isInspectorOpen={isInspectorOpen}
         onToggleInspector={() => setIsInspectorOpen((prev) => !prev)}
       />
 
-      <main className="mx-auto mt-6 max-w-2xl px-4 sm:px-6 space-y-6">
+      <main className="mx-auto mt-6 w-full max-w-2xl flex-1 px-4 space-y-6 sm:px-6">
         <div className="space-y-2 px-1">
           <h1 className="type-hero text-[#1C1C1E]">
             Alight Motion Premium
@@ -470,7 +470,7 @@ export function ActivationWizard() {
         </GlassCard>
       </main>
 
-      <div aria-hidden="true" className="pointer-events-none mt-12">
+      <div aria-hidden="true" className="pointer-events-none mt-auto">
         <img
           src="/footer-wave3.png"
           alt=""
@@ -479,7 +479,7 @@ export function ActivationWizard() {
         />
       </div>
 
-      <footer className="bg-black px-4 pb-8 pt-8 sm:px-6">
+      <footer className="px-4 pb-8 pt-2 sm:px-6">
         <div className="mx-auto max-w-2xl space-y-5">
           <div>
             <div className="flex items-center gap-2.5">
