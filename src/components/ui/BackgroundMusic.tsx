@@ -15,17 +15,6 @@ export function BackgroundMusic() {
     if (!audio) return;
     audio.volume = 0.45;
 
-    try {
-      const saved = Number(localStorage.getItem('ampf-music-position') || '0');
-      if (saved > 0 && Number.isFinite(saved)) {
-        audio.addEventListener('loadedmetadata', () => {
-          if (audioRef.current && saved < (audio.duration || Infinity)) {
-            audioRef.current.currentTime = saved;
-          }
-        }, { once: true });
-      }
-    } catch {}
-
     const savePos = () => {
       if (!audio.paused) {
         try {
