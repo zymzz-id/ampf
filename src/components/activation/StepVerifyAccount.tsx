@@ -277,7 +277,7 @@ export function StepVerifyAccount({
                 Kalau pesannya <span className="font-semibold text-[#FFD60A]">tidak masuk di folder Utama/Inbox</span>, cek di folder <span className="font-semibold text-[#FFD60A]">Spam</span> — sering kali email verifikasi terdeteksi spam.
               </li>
               <li>
-                Di dalam email, tekan (tap) tautan <span className="font-semibold text-[#F5F5F7]">alight-creative.firebaseapp.com...</span> lalu pilih <span className="font-semibold text-[#F5F5F7]">Salin URL</span> / <span className="font-semibold text-[#F5F5F7]">Copy link address</span>.
+                Di dalam email, <span className="font-semibold text-[#FFD60A]">tekan lama</span> teks tautan <span className="font-semibold text-[#F5F5F7]">Sign in to Alight Creative</span> sampai muncul Pop-Up, lalu pilih <span className="font-semibold text-[#F5F5F7]">Salin URL</span> / <span className="font-semibold text-[#F5F5F7]">Copy link address</span>.
               </li>
               <li>
                 Kembali ke halaman ini dan tekan tombol <span className="font-semibold text-[#F5F5F7]">Paste Link</span> — tautan otomatis terisi.
