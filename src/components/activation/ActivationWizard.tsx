@@ -494,34 +494,34 @@ export function ActivationWizard() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram"
-              className="flex h-11 w-11 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.06] text-white/60 transition-colors hover:bg-[#E1306C]/20 hover:text-[#E1306C]"
+              className="flex h-11 w-11 items-center justify-center transition-transform hover:scale-110"
             >
-              <img src="/icon-instagram.png" alt="" className="h-5 w-5" aria-hidden="true" />
+              <img src="/icon-instagram.png" alt="" className="h-10 w-10 rounded-2xl" aria-hidden="true" />
             </a>
             <a
               href="https://t.me/zamm_soft_spoken"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Telegram"
-              className="flex h-11 w-11 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.06] transition-colors hover:bg-[#229ED9]/20"
+              className="flex h-11 w-11 items-center justify-center transition-transform hover:scale-110"
             >
-              <img src="/icon-telegram.png" alt="" className="h-5 w-5" aria-hidden="true" />
+              <img src="/icon-telegram.png" alt="" className="h-10 w-10 rounded-2xl" aria-hidden="true" />
             </a>
             <a
               href="https://tiktok.com/@zamm_soft_spoken"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="TikTok"
-              className="flex h-11 w-11 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.06] text-white/60 transition-colors hover:bg-white/15 hover:text-white"
+              className="flex h-11 w-11 items-center justify-center transition-transform hover:scale-110"
             >
-              <img src="/icon-tiktok.png" alt="" className="h-5 w-5" aria-hidden="true" />
+              <img src="/icon-tiktok.png" alt="" className="h-10 w-10 rounded-2xl" aria-hidden="true" />
             </a>
             <a
               href="mailto:ask@zymzz.my.id"
               aria-label="Email Support"
-              className="flex h-11 w-11 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.06] text-white/60 transition-colors hover:bg-[#FFD60A]/20 hover:text-[#FFD60A]"
+              className="flex h-11 w-11 items-center justify-center transition-transform hover:scale-110"
             >
-              <img src="/icon-mail.png" alt="" className="h-5 w-5" aria-hidden="true" />
+              <img src="/icon-mail.png" alt="" className="h-10 w-10 rounded-2xl" aria-hidden="true" />
             </a>
           </div>
 
