@@ -1,6 +1,7 @@
 'use client';
 
 import { Activity } from 'lucide-react';
+import { BackgroundMusic } from '@/components/ui/BackgroundMusic';
 
 interface FloatingHeaderProps {
   logCount: number;
@@ -35,6 +36,7 @@ export function FloatingHeader({
         </div>
 
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          <BackgroundMusic />
           <button
             type="button"
             onClick={onToggleInspector}
