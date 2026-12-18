@@ -150,7 +150,7 @@ export function StepVerifyAccount({
                 setErrors(validateFields(email, rawLink));
               }}
               aria-invalid={Boolean(errors.email)}
-              className={`solid-input w-full rounded-2xl pl-10 pr-4 py-2.5 text-[0.9375rem] ${
+              className={`solid-input w-full rounded-full pl-10 pr-4 py-2.5 text-[0.9375rem] ${
                 errors.email ? '!border-[#FF3B30] dark:!border-[#FF453A]' : ''
               }`}
             />
@@ -196,7 +196,7 @@ export function StepVerifyAccount({
               }}
               aria-invalid={Boolean(errors.rawLink)}
               aria-describedby={errors.rawLink ? 'step2-link-error' : undefined}
-              className={`solid-input w-full rounded-2xl pl-10 pr-28 py-2.5 text-[0.9375rem] placeholder:text-[#6E6E73]/65 dark:placeholder:text-[#98989D]/60 ${
+              className={`solid-input w-full rounded-full pl-10 pr-28 py-2.5 text-[0.9375rem] placeholder:text-[#6E6E73]/65 dark:placeholder:text-[#98989D]/60 ${
                 errors.rawLink ? '!border-[#FF3B30] dark:!border-[#FF453A]' : ''
               }`}
             />

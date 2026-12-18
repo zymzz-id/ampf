@@ -194,7 +194,7 @@ export function StepApplyPremium({
                 }
               }}
               aria-invalid={Boolean(errors.email)}
-              className={`solid-input w-full rounded-2xl pl-10 pr-4 py-2.5 text-[0.9375rem] ${
+              className={`solid-input w-full rounded-full pl-10 pr-4 py-2.5 text-[0.9375rem] ${
                 errors.email ? '!border-[#FF3B30] dark:!border-[#FF453A]' : ''
               }`}
             />
