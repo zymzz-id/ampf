@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 export const sendMagicLinkSchema = z.object({
-  email: z.string().trim().toLowerCase().email('Please enter a valid email address.'),
+  email: z.string().trim().toLowerCase().email('Masukkan alamat email yang valid.'),
 });
 
 const ACCEPTED_LINK_HOSTS = ['alight-creative.firebaseapp.com', 'alightcreative.com'];
@@ -43,11 +43,11 @@ export function normalizeMagicLink(raw: string): string {
 }
 
 export const verifyAccountSchema = z.object({
-  email: z.string().trim().toLowerCase().email('Please enter a valid email address.'),
+  email: z.string().trim().toLowerCase().email('Masukkan alamat email yang valid.'),
   rawLink: z
     .string()
     .trim()
-    .url('Please enter a valid callback URL.')
+    .url('Masukkan URL callback yang valid.')
     .refine((val) => {
       try {
         const host = new URL(val).hostname.toLowerCase();
@@ -58,12 +58,12 @@ export const verifyAccountSchema = z.object({
       } catch {
         return false;
       }
-    }, 'Link must be an Alight Motion auth or Firebase magic link.'),
+    }, 'Link harus berupa auth Alight Motion atau magic link Firebase.'),
 });
 
 export const applyPremiumSchema = z.object({
-  email: z.string().trim().toLowerCase().email('Please enter a valid email address.'),
-  idToken: z.string().trim().min(10, 'idToken must be at least 10 characters.'),
+  email: z.string().trim().toLowerCase().email('Masukkan alamat email yang valid.'),
+  idToken: z.string().trim().min(10, 'idToken minimal 10 karakter.'),
 });
 
 export type SendMagicLinkInput = z.infer<typeof sendMagicLinkSchema>;

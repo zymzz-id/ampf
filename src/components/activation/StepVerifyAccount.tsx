@@ -70,7 +70,7 @@ export function StepVerifyAccount({
   async function handlePasteClick() {
     try {
       if (!navigator.clipboard?.readText) {
-        setPasteHint('Press Ctrl/Cmd+V to paste');
+        setPasteHint('Tekan Ctrl/Cmd+V untuk menempel');
         return;
       }
       const clipText = await navigator.clipboard.readText();
@@ -115,10 +115,10 @@ export function StepVerifyAccount({
     <form onSubmit={handleFormSubmit} noValidate className="space-y-5">
       <div>
         <h2 className="type-step text-[#1C1C1E] dark:text-[#F5F5F7]">
-          Step 2 — Verify Magic Link
+          Langkah 2 — Verifikasi Magic Link
         </h2>
         <p className="mt-1 text-[0.9375rem] text-[#6E6E73] dark:text-[#98989D]">
-          Paste the full authentication URL from your email to extract your{' '}
+          Tempel URL autentikasi lengkap dari email kamu untuk mengambil{' '}
           <code className="type-mono rounded bg-black/[0.06] dark:bg-white/[0.1] px-1.5 py-0.5">
             idToken
           </code>
@@ -132,7 +132,7 @@ export function StepVerifyAccount({
             htmlFor="step2-email"
             className="type-caption block text-[#1C1C1E] dark:text-[#F5F5F7]"
           >
-            Account Email
+            Email Akun
           </label>
           <div className="relative">
             <Mail
@@ -168,7 +168,7 @@ export function StepVerifyAccount({
               htmlFor="step2-raw-link"
               className="type-caption text-[#1C1C1E] dark:text-[#F5F5F7]"
             >
-              Magic Link URL
+              URL Magic Link
             </label>
             <button
               type="button"
@@ -176,7 +176,7 @@ export function StepVerifyAccount({
               className="tactile-press inline-flex items-center gap-1 rounded-lg px-1.5 py-0.5 text-[0.75rem] font-semibold text-[#e0a800] underline-offset-2 hover:underline dark:text-[#FFD60A] cursor-pointer"
             >
               <CircleHelp className="h-3.5 w-3.5" aria-hidden="true" />
-              Cara dapat Link URL
+              Cara Mendapatkan Link URL
             </button>
           </div>
           <div className="relative flex items-center">
@@ -187,7 +187,7 @@ export function StepVerifyAccount({
             <input
               id="step2-raw-link"
               type="url"
-              placeholder="Paste the link from your email (Firebase or alightcreative.com)"
+              placeholder="Tempel tautan dari email kamu (Firebase atau alightcreative.com)"
               value={rawLink}
               onChange={(e) => handleLinkChange(e.target.value)}
               onBlur={() => {
@@ -206,7 +206,7 @@ export function StepVerifyAccount({
               className="tactile-press absolute right-1.5 inline-flex min-h-[34px] items-center gap-1.5 rounded-xl bg-black/[0.06] hover:bg-black/[0.1] dark:bg-white/[0.12] dark:hover:bg-white/[0.18] px-2.5 py-1 text-[0.75rem] font-semibold text-[#1C1C1E] dark:text-[#F5F5F7] cursor-pointer"
             >
               <ClipboardPaste className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Paste Link</span>
+              <span>Tempel Link</span>
             </button>
           </div>
           {pasteHint && (
@@ -239,9 +239,9 @@ export function StepVerifyAccount({
         <TactileButton
           type="submit"
           loading={isLoading}
-          loadingLabel="Verifying Account..."
+          loadingLabel="Memverifikasi Akun..."
         >
-          <span>Verify Account</span>
+          <span>Verifikasi Akun</span>
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </TactileButton>
       </div>
@@ -252,7 +252,7 @@ export function StepVerifyAccount({
           onClick={() => setHelpOpen(false)}
           role="dialog"
           aria-modal="true"
-          aria-label="Cara dapat Link URL"
+          aria-label="Cara Mendapatkan Link URL"
         >
           <div
             className="w-full max-w-md rounded-3xl border border-white/10 bg-[#191C1F]/95 p-5 shadow-2xl sm:p-6"
@@ -280,7 +280,7 @@ export function StepVerifyAccount({
                 Di dalam email, <span className="font-semibold text-[#FFD60A]">tekan lama</span> teks tautan <span className="font-semibold text-[#F5F5F7]">Sign in to Alight Creative</span> sampai muncul Pop-Up, lalu pilih <span className="font-semibold text-[#F5F5F7]">Salin URL</span> / <span className="font-semibold text-[#F5F5F7]">Copy link address</span>.
               </li>
               <li>
-                Kembali ke halaman ini dan tekan tombol <span className="font-semibold text-[#F5F5F7]">Paste Link</span> — tautan otomatis terisi.
+                Kembali ke halaman ini dan tekan tombol <span className="font-semibold text-[#F5F5F7]">Tempel Link</span> — tautan otomatis terisi.
               </li>
             </ol>
             <p className="mt-4 text-[0.8125rem] text-white/45">

@@ -13,7 +13,7 @@ interface SegmentedStepperProps {
 
 const STEPS: { step: WizardStep; label: string; shortLabel: string }[] = [
   { step: 1, label: 'Magic Link', shortLabel: 'Link' },
-  { step: 2, label: 'Verify & Apply', shortLabel: 'Verify' },
+  { step: 2, label: 'Verifikasi & Terapkan', shortLabel: 'Verifikasi' },
 ];
 
 function StatusBadge({ status, step }: { status: StepStatus; step: WizardStep }) {

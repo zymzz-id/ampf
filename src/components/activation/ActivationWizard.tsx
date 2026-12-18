@@ -109,7 +109,7 @@ export function ActivationWizard() {
         json = {
           ok: false,
           status: response.status,
-          message: `Unexpected response from server (HTTP ${response.status}).`,
+          message: `Respons tak terduga dari server (HTTP ${response.status}).`,
           durationMs: Math.round(performance.now() - startedAt),
         };
       }
@@ -142,7 +142,7 @@ export function ActivationWizard() {
       const fallback: ApiProxyResponse = {
         ok: false,
         status: 0,
-        message: 'Network error while contacting BFF proxy. Check your connection.',
+        message: 'Kesalahan jaringan saat menghubungi proxy BFF. Periksa koneksi kamu.',
         durationMs,
       };
       const logEntry: ActivityLogEntry = {
@@ -170,8 +170,8 @@ export function ActivationWizard() {
       stepStatuses: { ...prev.stepStatuses, 1: 'loading' },
       feedback: {
         type: 'status',
-        title: 'Sending Magic Link',
-        message: `Requesting one-time sign-in link for ${validEmail}...`,
+        title: 'Mengirim Magic Link',
+        message: `Meminta tautan masuk sekali pakai untuk ${validEmail}...`,
       },
     }));
 
@@ -188,8 +188,8 @@ export function ActivationWizard() {
         stepStatuses: { ...prev.stepStatuses, 1: 'success' },
         feedback: {
           type: 'completion',
-          title: 'Magic Link Sent',
-          message: `Magic link sent to ${validEmail}. Check your inbox and copy the auth link.`,
+          title: 'Magic Link Terkirim',
+          message: `Magic link dikirim ke ${validEmail}. Cek kotak masuk dan salin tautan autentikasinya.`,
         },
       }));
       return;
@@ -202,8 +202,8 @@ export function ActivationWizard() {
         stepStatuses: { ...prev.stepStatuses, 1: 'warning' },
         feedback: {
           type: 'warning',
-          title: 'Rate Limited',
-          message: res.message || 'Too many requests. Please wait 30 seconds before retrying.',
+          title: 'Dibatasi',
+          message: res.message || 'Terlalu banyak permintaan. Tunggu 30 detik sebelum mencoba lagi.',
         },
       }));
       return;
@@ -215,7 +215,7 @@ export function ActivationWizard() {
       feedback: {
         type: 'error',
         title: 'Failed to Send Magic Link',
-        message: res.message || 'Unable to send magic link. Please try again.',
+        message: res.message || 'Gagal mengirim magic link. Coba lagi.',
       },
     }));
   }
@@ -231,8 +231,8 @@ export function ActivationWizard() {
       stepStatuses: { ...prev.stepStatuses, 2: 'loading' },
       feedback: {
         type: 'status',
-        title: 'Verifying Account',
-        message: 'Validating your authentication link and extracting idToken...',
+        title: 'Memverifikasi Akun',
+        message: 'Memvalidasi tautan autentikasi dan mengambil idToken...',
       },
     }));
 
@@ -253,8 +253,8 @@ export function ActivationWizard() {
           stepStatuses: { ...prev.stepStatuses, 2: 'success' },
           feedback: {
             type: 'status',
-            title: 'Account Verified',
-            message: 'idToken extracted. Applying premium automatically...',
+            title: 'Akun Terverifikasi',
+            message: 'idToken berhasil diambil. Menerapkan Premium otomatis...',
           },
         }));
         // Apply premium otomatis tanpa tombol
@@ -268,11 +268,11 @@ export function ActivationWizard() {
           stepStatuses: { ...prev.stepStatuses, 2: 'warning' },
           feedback: {
             type: 'warning',
-            title: 'Verified Without idToken',
+            title: 'Terverifikasi Tanpa idToken',
             message:
-              'Upstream returned success without an idToken field. Please request a fresh magic link and verify again.',
+              'Server berhasil tanpa field idToken. Minta magic link baru lalu verifikasi lagi.',
             action: {
-              label: 'Back to Step 1 (Resend Link)',
+              label: 'Kembali ke Langkah 1 (Kirim Ulang Link)',
               targetStep: 1,
             },
           },
@@ -295,13 +295,13 @@ export function ActivationWizard() {
       },
       feedback: {
         type: isExpiredOrUsed ? 'warning' : 'error',
-        title: isExpiredOrUsed ? 'Magic Link Expired or Used' : 'Verification Failed',
+        title: isExpiredOrUsed ? 'Magic Link Kedaluwarsa atau Sudah Dipakai' : 'Verifikasi Gagal',
         message:
-          res.message || 'Could not verify this magic link. Please request a fresh link.',
+          res.message || 'Tidak dapat memverifikasi magic link ini. Minta link baru.',
         ...(isExpiredOrUsed
           ? {
               action: {
-                label: 'Back to Step 1 (Resend Link)',
+                label: 'Kembali ke Langkah 1 (Kirim Ulang Link)',
                 targetStep: 1,
               },
             }
@@ -321,8 +321,8 @@ export function ActivationWizard() {
       stepStatuses: { ...prev.stepStatuses, 3: 'loading' },
       feedback: {
         type: 'status',
-        title: 'Applying Premium',
-        message: `Activating 1-year Alight Motion Premium for ${validInput.email}...`,
+        title: 'Menerapkan Premium',
+        message: `Mengaktifkan Alight Motion Premium 1 tahun untuk ${validInput.email}...`,
       },
     }));
 
@@ -353,8 +353,8 @@ export function ActivationWizard() {
       stepStatuses: { ...prev.stepStatuses, 3: 'error' },
       feedback: {
         type: 'error',
-        title: 'Activation Failed',
-        message: res.message || 'Unable to apply premium with the provided token.',
+        title: 'Aktivasi Gagal',
+        message: res.message || 'Gagal menerapkan Premium dengan token tersebut.',
       },
     }));
   }
@@ -389,7 +389,7 @@ export function ActivationWizard() {
             Alight Motion Premium
           </h1>
           <p className="type-body text-[#3f3400]">
-            Activate your 1-year Alight Motion Premium membership in two guided steps.
+            Aktifkan keanggotaan Alight Motion Premium 1 tahun dalam dua langkah terpandu.
           </p>
         </div>
 

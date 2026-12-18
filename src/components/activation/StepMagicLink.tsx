@@ -59,10 +59,10 @@ export function StepMagicLink({
     <form onSubmit={handleFormSubmit} noValidate className="space-y-5">
       <div>
         <h2 className="type-step text-[#1C1C1E] dark:text-[#F5F5F7]">
-          Step 1 — Send Magic Link
+          Langkah 1 — Kirim Magic Link
         </h2>
         <p className="mt-1 text-[0.9375rem] text-[#6E6E73] dark:text-[#98989D]">
-          Enter your Alight Motion account email to receive a one-time authentication link.
+          Masukkan email akun Alight Motion kamu untuk menerima tautan autentikasi sekali pakai.
         </p>
       </div>
 
@@ -71,7 +71,7 @@ export function StepMagicLink({
           htmlFor="step1-email"
           className="type-caption block text-[#1C1C1E] dark:text-[#F5F5F7]"
         >
-          Account Email
+          Email Akun
         </label>
         <div className="relative">
           <Mail
@@ -83,7 +83,7 @@ export function StepMagicLink({
             type="email"
             autoComplete="email"
             inputMode="email"
-            placeholder="you@example.com"
+            placeholder="kamu@contoh.com"
             value={email}
             onChange={(e) => handleChange(e.target.value)}
             onBlur={handleBlur}
@@ -108,7 +108,7 @@ export function StepMagicLink({
         <TactileButton
           type="submit"
           loading={isLoading}
-          loadingLabel="Sending Magic Link..."
+          loadingLabel="Mengirim Magic Link..."
           disabled={isDisabled}
           className="w-full sm:w-auto"
         >
@@ -116,7 +116,7 @@ export function StepMagicLink({
             <span>Retry in {cooldownSeconds}s</span>
           ) : (
             <>
-              <span>Send Magic Link</span>
+              <span>Kirim Magic Link</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </>
           )}

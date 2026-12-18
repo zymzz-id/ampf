@@ -53,24 +53,24 @@ describe('ActivationWizard 3-step flow', () => {
     render(<ActivationWizard />);
 
     // Step 1
-    const emailInput = screen.getByLabelText(/account email/i);
+    const emailInput = screen.getByLabelText(/email akun/i);
     await user.type(emailInput, 'creator@example.com');
-    await user.click(screen.getByRole('button', { name: /send magic link/i }));
+    await user.click(screen.getByRole('button', { name: /kirim magic link/i }));
 
     await waitFor(() => {
-      expect(screen.getByText(/step 2 — verify magic link/i)).toBeInTheDocument();
+      expect(screen.getByText(/langkah 2 — verifikasi magic link/i)).toBeInTheDocument();
     });
 
     // Step 2: email should be pre-filled
-    const step2Email = screen.getByLabelText(/account email/i) as HTMLInputElement;
+    const step2Email = screen.getByLabelText(/email akun/i) as HTMLInputElement;
     expect(step2Email.value).toBe('creator@example.com');
 
-    const rawLinkInput = screen.getByLabelText(/magic link url/i);
+    const rawLinkInput = screen.getByLabelText(/url magic link/i);
     await user.type(
       rawLinkInput,
       'https://alightcreative.com/auth/verify?oobCode=abc12345'
     );
-    await user.click(screen.getByRole('button', { name: /verify account/i }));
+    await user.click(screen.getByRole('button', { name: /verifikasi akun/i }));
 
     // Verify sukses → apply-premium otomatis → kartu sukses langsung tampil
     await waitFor(() => {
@@ -83,9 +83,9 @@ describe('ActivationWizard 3-step flow', () => {
     expect(fetchMock).toHaveBeenCalledTimes(3);
 
     // Reset back to Step 1
-    await user.click(screen.getByRole('button', { name: /activate another account/i }));
+    await user.click(screen.getByRole('button', { name: /aktifkan akun lain/i }));
     await waitFor(() => {
-      expect(screen.getByText(/step 1 — send magic link/i)).toBeInTheDocument();
+      expect(screen.getByText(/langkah 1 — kirim magic link/i)).toBeInTheDocument();
     });
   });
 
@@ -118,22 +118,22 @@ describe('ActivationWizard 3-step flow', () => {
 
     render(<ActivationWizard />);
 
-    await user.type(screen.getByLabelText(/account email/i), 'creator@example.com');
-    await user.click(screen.getByRole('button', { name: /send magic link/i }));
+    await user.type(screen.getByLabelText(/email akun/i), 'creator@example.com');
+    await user.click(screen.getByRole('button', { name: /kirim magic link/i }));
 
     await waitFor(() => {
-      expect(screen.getByLabelText(/magic link url/i)).toBeInTheDocument();
+      expect(screen.getByLabelText(/url magic link/i)).toBeInTheDocument();
     });
 
     await user.type(
-      screen.getByLabelText(/magic link url/i),
+      screen.getByLabelText(/url magic link/i),
       'https://alightcreative.com/auth/verify?oobCode=expired'
     );
-    await user.click(screen.getByRole('button', { name: /verify account/i }));
+    await user.click(screen.getByRole('button', { name: /verifikasi akun/i }));
 
     await waitFor(() => {
       expect(
-        screen.getByRole('button', { name: /back to step 1 \(resend link\)/i })
+        screen.getByRole('button', { name: /kembali ke langkah 1/i })
       ).toBeInTheDocument();
     });
   });

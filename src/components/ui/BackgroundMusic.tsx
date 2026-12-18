@@ -23,15 +23,21 @@ export function BackgroundMusic() {
       }
     };
 
-    const tryPlay = () =>
-      audio
-        .play()
-        .then(() => {
+    const tryPlay = () => {
+      let p: Promise<void> | undefined;
+      try {
+        p = audio.play();
+      } catch {
+        p = undefined;
+      }
+      if (p) {
+        p.then(() => {
           setEnabled(true);
           enabledRef.current = true;
           cleanup();
-        })
-        .catch(() => {});
+        }).catch(() => {});
+      }
+    };
 
     const events = ['pointerdown', 'touchstart', 'keydown', 'click', 'scroll'] as const;
     const cleanup = () => events.forEach((e) => window.removeEventListener(e, tryPlay));
@@ -49,7 +55,9 @@ export function BackgroundMusic() {
       if (document.visibilityState === 'hidden') {
         audio.pause();
       } else if (enabledRef.current) {
-        audio.play().catch(() => {});
+        try {
+          audio.play()?.catch(() => {});
+        } catch {}
       }
     };
     document.addEventListener('visibilitychange', onVisible);
@@ -69,11 +77,15 @@ export function BackgroundMusic() {
     const audio = audioRef.current;
     if (!audio) return;
     if (audio.paused) {
-      audio.play().catch(() => {});
+      try {
+        audio.play()?.catch(() => {});
+      } catch {}
       enabledRef.current = true;
       setEnabled(true);
     } else {
-      audio.pause();
+      try {
+        audio.pause();
+      } catch {}
       enabledRef.current = false;
       setEnabled(false);
     }

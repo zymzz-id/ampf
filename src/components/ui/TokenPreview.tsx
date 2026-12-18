@@ -51,7 +51,7 @@ export function TokenPreview({ token, label = 'Verified idToken' }: TokenPreview
         ) : (
           <>
             <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Copy Token</span>
+            <span>Salin Token</span>
           </>
         )}
       </button>

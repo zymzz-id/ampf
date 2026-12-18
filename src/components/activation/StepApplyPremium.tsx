@@ -151,7 +151,7 @@ export function StepApplyPremium({
         <div className="flex justify-end pt-1">
           <TactileButton type="button" onClick={onReset} className="w-full sm:w-auto">
             <RotateCcw className="h-4 w-4" aria-hidden="true" />
-            <span>Activate Another Account</span>
+            <span>Aktifkan Akun Lain</span>
           </TactileButton>
         </div>
       </div>
@@ -162,10 +162,10 @@ export function StepApplyPremium({
     <form onSubmit={handleFormSubmit} noValidate className="space-y-5">
       <div>
         <h2 className="type-step text-[#1C1C1E] dark:text-[#F5F5F7]">
-          Step 3 — Apply Premium
+          Langkah 3 — Terapkan Premium
         </h2>
         <p className="mt-1 text-[0.9375rem] text-[#6E6E73] dark:text-[#98989D]">
-          Confirm your verified credentials to activate 1-year Alight Motion Premium.
+          Konfirmasi kredensial terverifikasi kamu untuk mengaktifkan Alight Motion Premium 1 tahun.
         </p>
       </div>
 
@@ -175,7 +175,7 @@ export function StepApplyPremium({
             htmlFor="step3-email"
             className="type-caption block text-[#1C1C1E] dark:text-[#F5F5F7]"
           >
-            Account Email
+            Email Akun
           </label>
           <div className="relative">
             <Mail
@@ -227,7 +227,7 @@ export function StepApplyPremium({
               <input
                 id="step3-id-token"
                 type="text"
-                placeholder="Paste verified idToken..."
+                placeholder="Tempel idToken yang sudah terverifikasi..."
                 value={idToken}
                 onChange={(e) => {
                   onIdTokenChange(e.target.value);
@@ -265,10 +265,10 @@ export function StepApplyPremium({
         <TactileButton
           type="submit"
           loading={isLoading}
-          loadingLabel="Applying Premium..."
+          loadingLabel="Menerapkan Premium..."
         >
           <Sparkles className="h-4 w-4" aria-hidden="true" />
-          <span>Apply Premium</span>
+          <span>Terapkan Premium</span>
         </TactileButton>
       </div>
     </form>
