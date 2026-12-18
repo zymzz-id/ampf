@@ -6,7 +6,17 @@ import './globals.css';
 export const metadata: Metadata = {
   title: 'AMPF — Alight Motion Premium Free - 1 year..!!',
   description:
-    'Guided 3-step Alight Motion Premium activation workspace with Apple-style physical motion and enterprise BFF security.',
+    'Alight Motion Premium Free - 1 year..!! Aktivasi akun Alight Motion Premium 1 tahun dengan alur terpandu — cepat, aman, dan mudah.',
+  openGraph: {
+    title: 'AMPF — Alight Motion Premium Free - 1 year..!!',
+    description:
+      'Alight Motion Premium Free - 1 year..!! Aktivasi akun Alight Motion Premium 1 tahun dengan alur terpandu — cepat, aman, dan mudah.',
+    url: 'https://ampf.zymzz.my.id',
+    siteName: 'AMPF — ZYMZZCLOUD',
+    locale: 'id_ID',
+    type: 'website',
+    images: [{ url: '/favicon-fox-180.png', width: 180, height: 180, alt: 'AMPF logo' }],
+  },
   icons: {
     icon: '/favicon-fox.png',
     apple: '/favicon-fox-180.png',
