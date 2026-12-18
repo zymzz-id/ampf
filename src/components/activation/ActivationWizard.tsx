@@ -383,9 +383,9 @@ export function ActivationWizard() {
         onToggleInspector={() => setIsInspectorOpen((prev) => !prev)}
       />
 
-      <main className="mx-auto mt-6 w-full max-w-2xl flex-1 px-4 space-y-6 sm:px-6">
+      <main className="mx-auto mt-8 w-full max-w-3xl flex-1 px-4 space-y-8 sm:px-6">
         <div className="space-y-2 px-1">
-          <h1 className="type-hero text-[#1C1C1E]">
+          <h1 className="type-hero text-[clamp(2rem,6vw,3.5rem)] text-[#1C1C1E]">
             Alight Motion Premium
           </h1>
           <p className="type-body text-[#3f3400]">
@@ -480,7 +480,7 @@ export function ActivationWizard() {
       </div>
 
       <footer className="px-4 pb-8 pt-2 sm:px-6">
-        <div className="mx-auto max-w-2xl space-y-5">
+        <div className="mx-auto w-full max-w-3xl space-y-5">
           <div>
             <div className="flex items-center gap-2.5">
               <img src="/logo.png" alt="AMPF logo" className="h-8 w-8 object-contain" />
