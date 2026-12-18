@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     description:
       'Alight Motion Premium Free - 1 year..!! Aktivasi akun Alight Motion Premium 1 tahun dengan alur terpandu — cepat, aman, dan mudah.',
     url: 'https://ampf.zymzz.my.id',
-    siteName: 'AMPF — ZYMZZCLOUD',
+    siteName: 'AMPF — ZYMZZPEDIA',
     locale: 'id_ID',
     type: 'website',
     images: [{ url: '/favicon-fox-180.png', width: 180, height: 180, alt: 'AMPF logo' }],
