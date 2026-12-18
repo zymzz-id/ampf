@@ -271,7 +271,7 @@ export function StepVerifyAccount({
             </div>
             <ol className="mt-4 list-decimal space-y-3 pl-5 text-[0.875rem] leading-relaxed text-white/70">
               <li>
-                Buka email dari <span className="font-semibold text-[#F5F5F7]">noreply@alight-creative.firebaseapp.com</span> berjudul "Sign in to Alight Creative".
+                Buka email dari <span className="font-semibold text-[#F5F5F7]">noreply@alight-creative.firebaseapp.com</span> berjudul &quot;Sign in to Alight Creative&quot;.
               </li>
               <li>
                 Kalau pesannya <span className="font-semibold text-[#FFD60A]">tidak masuk di folder Utama/Inbox</span>, cek di folder <span className="font-semibold text-[#FFD60A]">Spam</span> — sering kali email verifikasi terdeteksi spam.
