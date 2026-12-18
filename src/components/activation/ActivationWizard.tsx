@@ -470,11 +470,11 @@ export function ActivationWizard() {
         </GlassCard>
       </main>
 
-      <div aria-hidden="true" className="pointer-events-none mt-12 bg-black">
+      <div aria-hidden="true" className="pointer-events-none mt-12">
         <img
           src="/footer-wave3.png"
           alt=""
-          className="block w-full select-none sm:mx-auto sm:max-w-[720px]"
+          className="block w-full select-none"
           loading="lazy"
         />
       </div>
