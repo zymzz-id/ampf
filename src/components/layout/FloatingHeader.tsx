@@ -44,25 +44,9 @@ export function FloatingHeader({
             onClick={onToggleInspector}
             aria-expanded={isInspectorOpen}
             aria-label="Toggle Activity Inspector"
-            className={`tactile-press inline-flex min-h-[44px] items-center gap-2 rounded-2xl px-3.5 py-2 text-[0.8125rem] font-semibold cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD60A] dark:focus-visible:ring-[#FFD60A] ${
-              isInspectorOpen
-                ? 'bg-[#FFD60A] text-[#1C1C1E] dark:bg-[#FFD60A]'
-                : 'bg-black/[0.05] hover:bg-black/[0.09] dark:bg-white/[0.09] dark:hover:bg-white/[0.15] text-[#1C1C1E] dark:text-[#F5F5F7]'
-            }`}
+            className="tactile-press flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-xl bg-black/[0.05] text-[#1C1C1E] hover:bg-black/[0.09] dark:bg-white/[0.09] dark:hover:bg-white/[0.15] dark:text-[#F5F5F7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD60A]"
           >
             <Activity className="h-4 w-4" aria-hidden="true" />
-            <span className="hidden sm:inline">Activity</span>
-            {logCount > 0 && (
-              <span
-                className={`inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[0.75rem] font-bold ${
-                  isInspectorOpen
-                    ? 'bg-white/25 text-white'
-                    : 'bg-[#FFD60A]/20 text-[#7a5c00] dark:bg-[#FFD60A]/25 dark:text-[#FFD60A]'
-                }`}
-              >
-                {logCount}
-              </span>
-            )}
           </button>
         </div>
       </div>

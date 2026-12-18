@@ -517,15 +517,6 @@ export function ActivationWizard() {
               <img src="/icon-tiktok.png" alt="" className="h-5 w-5" aria-hidden="true" />
             </a>
             <a
-              href="https://youtube.com/@zymzz-id"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="YouTube"
-              className="flex h-11 w-11 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.06] transition-colors hover:bg-[#FF0000]/20"
-            >
-              <img src="/icon-youtube.png" alt="" className="h-5 w-5" aria-hidden="true" />
-            </a>
-            <a
               href="mailto:ask@zymzz.my.id"
               aria-label="Email Support"
               className="flex h-11 w-11 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.06] text-white/60 transition-colors hover:bg-[#FFD60A]/20 hover:text-[#FFD60A]"
