@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { ArrowLeft, ArrowRight, ClipboardPaste, Link2, Mail } from 'lucide-react';
+import { ArrowLeft, ArrowRight, CircleHelp, ClipboardPaste, Link2, Mail } from 'lucide-react';
 import { verifyAccountSchema } from '@/lib/schemas';
 import { TactileButton } from '@/components/ui/TactileButton';
 
@@ -31,6 +31,7 @@ export function StepVerifyAccount({
   const [touched, setTouched] = useState(false);
   const [errors, setErrors] = useState<{ email?: string; rawLink?: string }>({});
   const [pasteHint, setPasteHint] = useState<string | null>(null);
+  const [helpOpen, setHelpOpen] = useState(false);
 
   function validateFields(nextEmail: string, nextLink: string) {
     const res = verifyAccountSchema.safeParse({
@@ -162,12 +163,22 @@ export function StepVerifyAccount({
         </div>
 
         <div className="space-y-1.5">
-          <label
-            htmlFor="step2-raw-link"
-            className="type-caption block text-[#1C1C1E] dark:text-[#F5F5F7]"
-          >
-            Magic Link URL
-          </label>
+          <div className="flex items-center justify-between gap-2">
+            <label
+              htmlFor="step2-raw-link"
+              className="type-caption text-[#1C1C1E] dark:text-[#F5F5F7]"
+            >
+              Magic Link URL
+            </label>
+            <button
+              type="button"
+              onClick={() => setHelpOpen(true)}
+              className="tactile-press inline-flex items-center gap-1 rounded-lg px-1.5 py-0.5 text-[0.75rem] font-semibold text-[#e0a800] underline-offset-2 hover:underline dark:text-[#FFD60A] cursor-pointer"
+            >
+              <CircleHelp className="h-3.5 w-3.5" aria-hidden="true" />
+              Cara dapat Link URL
+            </button>
+          </div>
           <div className="relative flex items-center">
             <Link2
               className="pointer-events-none absolute left-3.5 h-[18px] w-[18px] text-[#6E6E73] dark:text-[#98989D]"
@@ -234,6 +245,57 @@ export function StepVerifyAccount({
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </TactileButton>
       </div>
+
+      {helpOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 p-4 backdrop-blur-sm sm:items-center"
+          onClick={() => setHelpOpen(false)}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Cara dapat Link URL"
+        >
+          <div
+            className="w-full max-w-md rounded-3xl border border-white/10 bg-[#191C1F]/95 p-5 shadow-2xl sm:p-6"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-3">
+              <h3 className="type-step text-[#F5F5F7]">Cara Mendapatkan Link URL</h3>
+              <button
+                type="button"
+                onClick={() => setHelpOpen(false)}
+                aria-label="Tutup"
+                className="tactile-press -mt-1 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-white/[0.08] text-[#F5F5F7] hover:bg-white/15"
+              >
+                ✕
+              </button>
+            </div>
+            <ol className="mt-4 list-decimal space-y-3 pl-5 text-[0.875rem] leading-relaxed text-white/70">
+              <li>
+                Buka email dari <span className="font-semibold text-[#F5F5F7]">noreply@alight-creative.firebaseapp.com</span> berjudul "Sign in to Alight Creative".
+              </li>
+              <li>
+                Kalau pesannya <span className="font-semibold text-[#FFD60A]">tidak masuk di folder Utama/Inbox</span>, cek di folder <span className="font-semibold text-[#FFD60A]">Spam</span> — sering kali email verifikasi terdeteksi spam.
+              </li>
+              <li>
+                Di dalam email, tekan (tap) tautan <span className="font-semibold text-[#F5F5F7]">alight-creative.firebaseapp.com...</span> lalu pilih <span className="font-semibold text-[#F5F5F7]">Salin URL</span> / <span className="font-semibold text-[#F5F5F7]">Copy link address</span>.
+              </li>
+              <li>
+                Kembali ke halaman ini dan tekan tombol <span className="font-semibold text-[#F5F5F7]">Paste Link</span> — tautan otomatis terisi.
+              </li>
+            </ol>
+            <p className="mt-4 text-[0.8125rem] text-white/45">
+              Link hanya berlaku satu kali — jangan buka tautannya di browser, cukup salin URL-nya saja.
+            </p>
+            <TactileButton
+              type="button"
+              className="mt-5 w-full"
+              onClick={() => setHelpOpen(false)}
+            >
+              <span>Mengerti</span>
+            </TactileButton>
+          </div>
+        </div>
+      )}
     </form>
   );
 }
