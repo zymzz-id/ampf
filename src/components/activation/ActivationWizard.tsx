@@ -485,7 +485,9 @@ export function ActivationWizard() {
             <div className="flex items-center gap-2.5">
               <img src="/logo.png" alt="AMPF logo" className="h-8 w-8 object-contain" />
               <span className="text-[0.9375rem] font-bold text-[#F5F5F7]">
-                AMPF <span className="text-white/35">— ZYMZZCLOUD</span>
+                AMPF <span className="text-white/35">— </span>
+                <span className="animate-[rainbow-shift_3s_linear_infinite] bg-[linear-gradient(90deg,#ff4d4d,#ff9d00,#ffe600,#33ff57,#33c6ff,#b433ff,#ff4dd2,#ff4d4d)] bg-[length:200%_100%] bg-clip-text font-bold text-transparent">ZYMZZ</span>
+                <span className="font-bold text-[#FFD60A]">CLOUD</span>
               </span>
             </div>
             <p className="mt-2 max-w-md text-left text-[0.8125rem] leading-relaxed text-white/45">
