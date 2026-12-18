@@ -81,10 +81,10 @@ export function StepVerifyAccount({
           setErrors(validateFields(email, cleaned));
         }
       } else {
-        setPasteHint('Clipboard is empty — press Ctrl/Cmd+V to paste');
+        setPasteHint(null);
       }
     } catch {
-      setPasteHint('Press Ctrl/Cmd+V to paste');
+      setPasteHint(null);
     }
   }
 
